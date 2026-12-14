@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f4f3;
+  --foreground: #3b0f12;
+  --card: #ffffff;
+  --card-foreground: #3b0f12;
+  --popover: #ffffff;
+  --popover-foreground: #3b0f12;
+  --primary: #7c1214;
+  --primary-foreground: #ffffff;
+  --secondary: #f7eaea;
+  --secondary-foreground: #5c1013;
+  --muted: #f3eded;
+  --muted-foreground: #77666a;
+  --accent: #fbefef;
+  --accent-foreground: #7c1214;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e8dcdc;
+  --input: #d9caca;
+  --ring: #7c1214;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: #4a0f13;
+  --color-brand-deep: #320a0d;
+  --color-maroon: #7c1214;
+  --color-gold: #d6a84f;
+  --color-canvas: #f7f4f3;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.015em;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c3d0de;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes brand-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 0.92;
+  }
+}
+
+.brand-pulse {
+  animation: brand-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dialog-overlay {
+  animation: overlay-in 160ms ease-out;
+}
+
+.dialog-content {
+  animation: dialog-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-content {
+  animation: sheet-in-right 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up {
+  animation: fade-up 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-pulse,
+  .dialog-overlay,
+  .dialog-content,
+  .sheet-content,
+  .fade-up {
+    animation: none;
+  }
+}
+
+/* Bold, high-contrast action notifications (sonner) */
+[data-sonner-toaster] {
+  --width: 384px;
+  font-family: var(--font-sans);
+}
+
+[data-sonner-toast] {
+  border-radius: 0.9rem !important;
+  border: 1px solid var(--border) !important;
+  border-left: 5px solid #7c1214 !important;
+  background: #ffffff !important;
+  color: var(--foreground) !important;
+  padding: 0.85rem 1rem !important;
+  box-shadow:
+    0 24px 48px -22px rgb(59 15 18 / 0.45),
+    0 8px 20px -12px rgb(59 15 18 / 0.25) !important;
+}
+
+[data-sonner-toast][data-type='success'] {
+  border-left-color: #15803d !important;
+}
+
+[data-sonner-toast][data-type='error'] {
+  border-left-color: #dc2626 !important;
+}
+
+[data-sonner-toast][data-type='warning'] {
+  border-left-color: #b45309 !important;
+}
+
+[data-sonner-toast][data-type='info'] {
+  border-left-color: #7c1214 !important;
+}
+
+[data-sonner-toast] [data-title] {
+  font-weight: 700 !important;
+  font-size: 0.925rem !important;
+  letter-spacing: -0.015em;
+  color: #3b0f12 !important;
+}
+
+[data-sonner-toast] [data-description] {
+  font-weight: 500 !important;
+  font-size: 0.8rem !important;
+  color: #77666a !important;
+}
+
+[data-sonner-toast] [data-icon] {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+  border-radius: 9999px !important;
+  background: #7c1214;
+  color: #ffffff !important;
+}
+
+[data-sonner-toast][data-type='success'] [data-icon] {
+  background: #15803d !important;
+}
+
+[data-sonner-toast][data-type='error'] [data-icon] {
+  background: #dc2626 !important;
+}
+
+[data-sonner-toast][data-type='warning'] [data-icon] {
+  background: #b45309 !important;
+}
+
+[data-sonner-toast][data-type='info'] [data-icon] {
+  background: #7c1214 !important;
+}
+
+[data-sonner-toast] [data-icon] svg {
+  width: 1rem !important;
+  height: 1rem !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  color: #77666a !important;
+  left: -8px !important;
+  top: -8px !important;
+}
+
+[data-sonner-toast] [data-button] {
+  border-radius: 0.5rem !important;
+  font-weight: 600 !important;
+}

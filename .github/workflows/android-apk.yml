@@ -1,0 +1,60 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      serverUrl:
+        description: Server URL baked into the app (must be reachable from the phones)
+        required: false
+        default: http://10.11.106.31:5000
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install mobile dependencies
+        run: npm install --prefix mobile
+
+      - name: Sync Capacitor project
+        working-directory: mobile
+        env:
+          ANLM_SERVER_URL: ${{ github.event.inputs.serverUrl || 'http://10.11.106.31:5000' }}
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: anlm-nexus-apk
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Attach APK to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          name: ANLM NEXUS ${{ github.ref_name }}
+          body: |
+            Android pilot build of ANLM NEXUS (rw.anlm.nexus).
+            Install on a phone that can reach the ANLM server, then sign in with staff credentials.

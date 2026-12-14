@@ -1,0 +1,18 @@
+{
+  "name": "@anlm/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capacitor Android shell that loads the ANLM NEXUS server",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "build:apk": "powershell -NoProfile -ExecutionPolicy Bypass -File ../tools/build-apk.ps1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}

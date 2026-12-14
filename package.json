@@ -1,0 +1,28 @@
+{
+  "name": "anlm-nexus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ANLM NEXUS — Integrated Child Management System (proposed ANLM Bugesera pilot)",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @anlm/shared",
+    "dev": "npm run build:shared && concurrently -k -n shared,backend,frontend -c yellow,blue,green \"npm run dev -w @anlm/shared\" \"npm run dev -w @anlm/backend\" \"npm run dev -w @anlm/frontend\"",
+    "build": "npm run build:shared && npm run build -w @anlm/backend && npm run build -w @anlm/frontend",
+    "start": "npm run start -w @anlm/backend",
+    "seed": "npm run seed -w @anlm/backend",
+    "build:apk": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-apk.ps1",
+    "test": "npm run test -w @anlm/backend && npm run test -w @anlm/frontend",
+    "test:backend": "npm run test -w @anlm/backend",
+    "test:frontend": "npm run test -w @anlm/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
