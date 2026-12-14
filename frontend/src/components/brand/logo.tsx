@@ -1,6 +1,5 @@
 import { cn } from '@/lib/utils';
 
-const LOGO_SRC = '/brand/anlm-logo.png';
 const MARK_SRC = '/brand/anlm-mark.png';
 
 export function LogoMark({ className }: { className?: string }) {
@@ -27,18 +26,17 @@ export function BrandLockup({
   return (
     <div
       className={cn(
-        'inline-flex items-center',
-        inverted && 'rounded-xl bg-white px-3 py-2 shadow-sm',
+        'anlm-wordmark inline-flex items-center',
+        inverted && 'anlm-wordmark--inverted rounded-xl bg-white px-3 py-2 shadow-sm',
         className,
       )}
+      role="img"
+      aria-label="ANLM NEXUS"
     >
-      <img
-        src={LOGO_SRC}
-        alt="Africa New Life Ministries"
-        width={738}
-        height={216}
-        className={cn('h-9 w-auto', logoClassName)}
-      />
+      <span className={cn('anlm-wordmark__text', logoClassName)}>
+        <span className="anlm-wordmark__anlm">ANLM</span>
+        <span className="anlm-wordmark__nexus">NEXUS</span>
+      </span>
     </div>
   );
 }
