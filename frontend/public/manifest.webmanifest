@@ -7,12 +7,18 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F7F4F3",
-  "theme_color": "#7C1214",
+  "background_color": "#F7FBFF",
+  "theme_color": "#102A46",
   "lang": "en",
   "dir": "ltr",
   "categories": ["education", "productivity", "utilities"],
   "icons": [
+    {
+      "src": "/brand/nexus-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
@@ -37,13 +43,13 @@
       "name": "Dashboard",
       "short_name": "Dashboard",
       "url": "/",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/brand/nexus-app-icon.svg", "sizes": "any" }]
     },
     {
       "name": "My profile",
       "short_name": "Profile",
       "url": "/profile",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/brand/nexus-app-icon.svg", "sizes": "any" }]
     }
   ]
 }
