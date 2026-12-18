@@ -2,13 +2,10 @@ services:
   - type: web
     name: anlm-nexus
     runtime: node
+    plan: free
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
-    disk:
-      name: anlm-uploads
-      mountPath: /opt/render/project/src/backend/uploads
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
@@ -20,8 +17,6 @@ services:
         generateValue: true
       - key: COOKIE_SECURE
         value: "true"
-      - key: COOKIE_DOMAIN
-        sync: false
       - key: CLIENT_ORIGIN
         sync: false
       - key: APP_URL
@@ -39,3 +34,4 @@ services:
 
 databases:
   - name: anlm-nexus-db
+    plan: free
