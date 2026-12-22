@@ -1,0 +1,50 @@
+name: Build ANLM NEXUS Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "mobile/**"
+      - "tools/build-apk.ps1"
+      - ".github/workflows/build-android-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install project dependencies
+        run: npm ci
+
+      - name: Build APK for the deployed ANLM NEXUS server
+        shell: pwsh
+        run: ./tools/build-apk.ps1 -ServerUrl "https://anlm-nexus-e3hs.onrender.com"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: anlm-nexus-android-apk
+          path: backend/downloads/anlm-nexus.apk
+          if-no-files-found: error
+          retention-days: 30
