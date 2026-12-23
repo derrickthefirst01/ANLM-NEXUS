@@ -39,6 +39,9 @@ jobs:
       - name: Install project dependencies
         run: npm ci
 
+      - name: Install mobile Capacitor dependencies
+        run: npm install --prefix mobile
+
       - name: Build APK for the deployed ANLM NEXUS server
         shell: pwsh
         run: ./tools/build-apk.ps1 -ServerUrl "https://anlm-nexus-e3hs.onrender.com"
